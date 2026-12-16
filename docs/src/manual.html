@@ -2,7 +2,7 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8">
-<title>Cadastru 1.13.1 – Manual de utilizare</title>
+<title>Cadastru 1.13.2 – Manual de utilizare</title>
 <link rel="stylesheet" href="stil.css">
 </head>
 <body>
@@ -12,7 +12,7 @@
   <img class="icon" src="img/icon.png" alt="">
   <div class="kicker">Aplicație GIS pentru Windows</div>
   <div class="title">Cadastru</div>
-  <div class="sub">Manual de utilizare · versiunea 1.13.1</div>
+  <div class="sub">Manual de utilizare · versiunea 1.13.2</div>
   <div class="shot"><img src="img/principal.png" alt=""></div>
   <div class="meta"><span>Autor: <b>Ginu Popescu</b> · scriemiaici@proton.me</span><span>Noiembrie 2026</span></div>
 </section>
@@ -32,7 +32,7 @@
   <li><b>Conversie</b>: un strat, toate straturile sau dosare întregi, în alt format și/sau alt sistem de coordonate.</li>
   <li><b>TransDatRO</b>: transformările oficiale ETRS89 ↔ Stereo 70 / Stereo 30 și altitudinile Marea Neagră 1975, cu precizie centimetrică.</li>
   <li><b>Hărți de fundal</b>: OpenStreetMap, Esri, Google, Bing, CARTO și altele, reproiectate exact peste date.</li>
-  <li><b>Instrumente</b>: identificare, măsurare (distanțe, arii), tabel de atribute, convertor de coordonate, parcelare.</li>
+  <li><b>Instrumente</b>: identificare, măsurare (distanțe, arii), tabel de atribute, convertor de coordonate, parcelare, refacerea indexului spațial al File Geodatabase-urilor (.gdb).</li>
   <li><b>Nomenclatoare</b>: registrul SIRUTA al unităților administrativ-teritoriale, cu date oficiale INS actualizate automat.</li>
   <li><b>Tipărire și PDF</b>: planșă cu titlu, legendă, scară, nord și caroiaj de coordonate.</li>
   <li><b>Linie de comandă</b>: <code>cadastru-cli.exe</code> pentru conversii și transformări automate.</li>
@@ -106,7 +106,7 @@
   <tr><td><b>Editare</b></td><td><b>Parcelare / detașare</b> a poligonului selectat (secțiunea 7.10) și <b>Strat nou din obiectele selectate</b> (Make Layer with selected objects, secțiunea 7.11).</td></tr>
   <tr><td><b>Selectare</b></td><td><b>Selectare pe hartă</b> (<kbd>S</kbd>), <b>Selectare după atribute…</b> (<kbd>Ctrl+Shift+F</kbd>), <b>Clear</b> – golește selecția din toate straturile, pe toată harta (<kbd>Ctrl+Shift+A</kbd>); apoi <b>Zoom la selecție</b>, <b>Make Layer with selected objects</b> (pentru stratul activ) și bifa <b>Selectare doar în stratul activ</b> (secțiunile 7.7, 7.9, 7.11).</td></tr>
   <tr><td><b>Vizualizare</b></td><td>Extindere completă, zoom la stratul selectat, sistemul hărții, tabelul de atribute, vederea anterioară/următoare, afișarea etichetelor, controlul de navigație, fereastra de identificare, <b>panoul Straturi</b> (<kbd>Ctrl+L</kbd>), tema (gri închis sau luminoasă), limba interfeței (română sau engleză).</td></tr>
-  <tr><td><b>Instrumente</b></td><td>Instrumentele hărții (Deplasare, Zoom + / −, Identificare, Măsurare), Căutare, <b>Redraw</b>, convertorul de coordonate, TransDatRO, alegerea metodei pentru Stereo 70 (TransDatRO sau Helmert), conversia în lot, opțiunile de import CGXML, <b>Formate ECW / MrSID (GDAL)</b> (secțiunea 3.10).</td></tr>
+  <tr><td><b>Instrumente</b></td><td>Instrumentele hărții (Deplasare, Zoom + / −, Identificare, Măsurare), Căutare, <b>Redraw</b>, convertorul de coordonate, TransDatRO, alegerea metodei pentru Stereo 70 (TransDatRO sau Helmert), conversia în lot, opțiunile de import CGXML, <b>Formate ECW / MrSID (GDAL)</b> (secțiunea 3.10), <b>Refacere index spațial (.gdb)</b> (secțiunea 7.13).</td></tr>
   <tr><td><b>Nomenclatoare</b></td><td><b>SIRUTA</b>: registrul oficial al unităților administrativ-teritoriale (INS), într-o fereastră separată – căutare după denumire sau cod SIRUTA, actualizare automată de pe data.gov.ro, funcționare offline (secțiunea 7.12).</td></tr>
   <tr><td><b>Ajutor</b></td><td>Manualul de utilizare (acest document, <kbd>F1</kbd>), lista de scurtături, informații despre aplicație și autor.</td></tr>
 </table>
@@ -124,7 +124,7 @@
   <tr><td><b>Interogare ▾</b></td><td>Identificare (<kbd>I</kbd>, secțiunea 7.1), Căutare (<kbd>Ctrl+F</kbd>, secțiunea 7.8), Tabel de atribute (<kbd>T</kbd>, secțiunea 7.3).</td></tr>
   <tr><td><b>Selectare ▾</b></td><td>Selectare pe hartă (<kbd>S</kbd>), Selectare după atribute (<kbd>Ctrl+Shift+F</kbd>), Clear (<kbd>Ctrl+Shift+A</kbd>), Zoom la selecție, Make Layer with selected objects – la fel ca meniul Selectare.</td></tr>
   <tr><td><b>Parcelare</b></td><td>Parcelarea / detașarea poligonului selectat (secțiunea 7.10); activ doar când e selectat un singur poligon.</td></tr>
-  <tr><td><b>Instrumente ▾</b></td><td>Măsurare (<kbd>M</kbd>, secțiunea 7.2), Convertor de coordonate (secțiunea 7.5).</td></tr>
+  <tr><td><b>Instrumente ▾</b></td><td>Măsurare (<kbd>M</kbd>, secțiunea 7.2), Convertor de coordonate (secțiunea 7.5), Refacere index spațial (.gdb) (secțiunea 7.13).</td></tr>
   <tr><td><b>Hartă · EPSG:… ▾</b></td><td>Basemap (capitolul 5) și sistemul hărții (secțiunea 8.1); codul sistemului curent apare pe buton.</td></tr>
   <tr><td><b>RO | EN</b></td><td>Comutatorul de limbă, în dreapta barei (secțiunea 2.5).</td></tr>
 </table>
@@ -596,6 +596,38 @@ status = 1 AND is_active = 1
 <p><b>Funcționare offline.</b> Ultima listă descărcată se păstrează în <code>%LOCALAPPDATA%\SIRUTA\</code> (<code>siruta.csv</code> și <code>meta.json</code>) – același dosar ca al aplicației SIRUTA de sine stătătoare, deci datele sunt comune. Bara de jos arată data ultimei actualizări reușite, sursa (fișierul INS și data publicării), numărul de UAT-uri și de localități și starea conexiunii (online și la zi, actualizată sau offline). La prima utilizare fără internet se poate pune un fișier SIRUTA CSV de la INS cu numele <code>siruta.csv</code> lângă <code>cadastru.exe</code>; el se folosește până la prima actualizare reușită.</p>
 <div class="note"><b>De reținut.</b> Fereastra SIRUTA păstrează tema proprie (gri închis cu accente neon), indiferent de tema aleasă în Cadastru. Textele ei urmează limba interfeței (română sau engleză); denumirile din registru rămân cele oficiale.</div>
 
+
+<h3 id="c7-13"><span class="n">7.13</span>Refacerea indexului spațial (.gdb)</h3>
+<p><span class="ui">Instrumente → Refacere index spațial (.gdb)…</span> – din meniu sau din lista <b>Instrumente ▾</b> a barei de instrumente – deschide, <b>într-o fereastră separată</b>, modulul preluat din aplicația <b>Refacere Index Spațial</b>: reconstruiește indexul spațial (fișierele <code>.spx</code>) al claselor de obiecte din ESRI File Geodatabase (<code>.gdb</code>), direct sau din arhive <code>.zip</code> care conțin unul sau mai multe <code>.gdb</code>, și <b>suprascrie originalele în același format</b>. Fereastra funcționează la fel ca aplicația de sine stătătoare; harta rămâne utilizabilă în paralel, iar dacă fereastra e închisă în timpul unei rulări, lucrul continuă și rezultatul apare la redeschidere.</p>
+<div class="cols">
+  <figure><img src="img/refacere_index_meniu.png" alt=""><figcaption><b>Figura 7.16.</b> Comanda în lista Instrumente a barei de instrumente.</figcaption></figure>
+  <div>
+<ol>
+  <li><b>📁 Adauga folder sau .gdb…</b> – un folder obișnuit (căutat recursiv după <code>.gdb</code> și după <code>.zip</code>-uri cu <code>.gdb</code>) sau direct un folder <code>.gdb</code>; se pot alege mai multe. <b>Adauga arhive .zip…</b> – una sau mai multe arhive (cele fără <code>.gdb</code> sunt ignorate și apar în jurnal). Folderele, <code>.gdb</code>-urile și arhivele se pot și <b>trage peste fereastră</b>.</li>
+  <li>Lista arată tipul (GDB / ZIP), numele, folderul, <code>.gdb</code>-urile conținute, dimensiunea, starea și motorul folosit; se bifează ce se procesează, iar ✖ scoate un rând din listă.</li>
+  <li><b>Motor:</b> <i>Automat</i> (recomandat), unul dintre motoarele detectate sau <i>GDAL descărcat de pe internet</i>; butonul cu săgeți circulare redetectează motoarele.</li>
+  <li><b>▶ START</b>. Jurnalul arată fiecare pas; la final apare fereastra <i>Finalizat cu succes</i> sau <i>Finalizat cu erori</i>, cu raportul complet și butonul <i>Deschide raportul</i>.</li>
+</ol>
+  </div>
+</div>
+<figure class="wide"><img src="img/refacere_index.png" alt=""><figcaption><b>Figura 7.17.</b> Un <code>.gdb</code> și o arhivă <code>.zip</code> reindexate cu GDAL: starea și motorul pe fiecare rând, raportul final și jurnalul.</figcaption></figure>
+<table>
+  <tr><th style="width:5%">#</th><th style="width:20%">Motor (ordinea în modul Automat)</th><th style="width:38%">Cum este găsit</th><th>Operația</th></tr>
+  <tr><td>1</td><td>ArcGIS Pro</td><td>registrul Windows (<code>HKLM\SOFTWARE\ESRI\ArcGISPro</code>) sau <code>Program Files\ArcGIS\Pro</code>; rulează <code>propy.bat</code></td><td>arcpy: <i>RemoveSpatialIndex</i> + <i>AddSpatialIndex</i> pe fiecare clasă, inclusiv din feature dataset-uri</td></tr>
+  <tr><td>2</td><td>ArcGIS Desktop</td><td><code>C:\Python27\ArcGIS10.x</code> (sau <code>ArcGISx6410.x</code>, 64 de biți)</td><td>același script arcpy (Python 2.7)</td></tr>
+  <tr><td>3</td><td>QGIS / OSGeo4W</td><td><code>Program Files\QGIS*\bin\ogrinfo.exe</code>, <code>C:\OSGeo4W</code>; GDAL ≥ 3.6</td><td>ogrinfo: <code>RECOMPUTE EXTENT ON</code> + <code>CREATE SPATIAL INDEX ON</code> pe fiecare strat</td></tr>
+  <tr><td>4</td><td>GDAL instalat</td><td><code>ogrinfo</code> din PATH, GDAL ≥ 3.6</td><td>ca la QGIS</td></tr>
+  <tr><td>5</td><td>GDAL de pe internet</td><td>micromamba (GitHub) și pachetul <code>gdal</code> din conda-forge, în <code>%LOCALAPPDATA%\RefacereIndexSpatial\gdal_env</code> (o singură dată, câteva minute)</td><td>ca la QGIS</td></tr>
+</table>
+<p>Dacă un motor nu poate rula (de exemplu arcpy fără licență), se trece automat la următorul, iar raportul arată motorul folosit efectiv. Driverul OpenFileGDB al GDAL (3.6 – 3.12) afișează greșit „Invalid layer name” după un <code>CREATE SPATIAL INDEX</code> reușit; mesajul este ignorat, iar la final se verifică existența câte unui fișier <code>.spx</code> pentru fiecare clasă.</p>
+<p><b>Siguranța originalelor.</b> Originalul se modifică doar dacă <b>toate</b> clasele sursei au fost reindexate; altfel rămâne neatins, iar raportul spune „Originalul NU a fost modificat”.</p>
+<ul>
+  <li><b>.gdb</b>: se lucrează pe o copie lângă original (<code>nume.gdb.__lucru.gdb</code>, fără fișierele <code>.lock</code>); originalul este redenumit temporar <code>.__vechi</code>, copia îi ia locul, iar <code>.__vechi</code> se șterge. Dacă înlocuirea eșuează (de exemplu gdb-ul e deschis în ArcGIS), originalul este restaurat.</li>
+  <li><b>.zip</b>: arhiva se dezarhivează în <code>%LOCALAPPDATA%\RefacereIndexSpatial\lucru</code>, se reindexează fiecare <code>.gdb</code>, se rearhivează (Deflate, aceeași structură de foldere, fără <code>.lock</code>) în <code>nume.zip.__nou</code>, care apoi înlocuiește arhiva originală.</li>
+  <li>Închideți <code>.gdb</code>-urile în ArcGIS / QGIS înainte de START; fișierele <code>.lock</code> găsite produc un avertisment galben în jurnal.</li>
+</ul>
+<p>Raportul fiecărei rulări se salvează în <code>Rapoarte\raport_AAAALLZZ_HHMMSS.txt</code> lângă <code>cadastru.exe</code> sau, dacă acel dosar nu permite scrierea, în <code>%LOCALAPPDATA%\RefacereIndexSpatial\Rapoarte</code>. Comutatorul soare / semilună din dreapta sus schimbă tema ferestrei (albastru închis sau light; alegerea se păstrează), iar ⓘ deschide fereastra <b>Despre</b> (autor, licența MIT în română și engleză). Butoanele și coloanele urmează limba interfeței; jurnalul și raportul rămân în română, ca în aplicația originală.</p>
+
 <!-- ===================================================================== -->
 <h2 id="c8"><span class="n">8</span>Sisteme de coordonate</h2>
 
@@ -763,7 +795,9 @@ cadastru-cli batch D:\europa D:\romania --to gpkg --doar-romania -r -o</code></p
   <tr><th style="width:44%">Locație</th><th>Conținut</th></tr>
   <tr><td><code>%APPDATA%\Cadastru\setari.json</code></td><td>Limba interfeței, tema, etichetele, controlul de navigație, metoda pentru Stereo 70, opțiunile CGXML, opacitatea hărții de fundal, ultimul șablon XYZ, dosarul GDAL ales pentru ECW / MrSID.</td></tr>
   <tr><td><code>%LOCALAPPDATA%\Cadastru\tile-cache\</code></td><td>Cache-ul hărților de fundal.</td></tr>
-  <tr><td><code>%LOCALAPPDATA%\Cadastru\Manual_Cadastru_1.13.1.pdf</code></td><td>Copia manualului deschisă din meniul Ajutor.</td></tr>
+  <tr><td><code>%LOCALAPPDATA%\Cadastru\Manual_Cadastru_1.13.2.pdf</code></td><td>Copia manualului deschisă din meniul Ajutor.</td></tr>
+  <tr><td><code>%LOCALAPPDATA%\RefacereIndexSpatial\</code></td><td>Modulul Refacere index spațial (secțiunea 7.13): tema aleasă (<code>setari.txt</code>), dosarul de lucru pentru arhive (<code>lucru\</code>), GDAL-ul descărcat (<code>gdal_env\</code>, <code>micromamba.exe</code>) și, dacă dosarul aplicației nu permite scrierea, rapoartele (<code>Rapoarte\</code>). Comun cu aplicația Refacere Index Spațial de sine stătătoare.</td></tr>
+  <tr><td><code>Rapoarte\</code> lângă <code>cadastru.exe</code></td><td>Rapoartele rulărilor de refacere a indexului spațial (<code>raport_AAAALLZZ_HHMMSS.txt</code>).</td></tr>
   <tr><td><code>%LOCALAPPDATA%\SIRUTA\</code></td><td>Lista SIRUTA descărcată de la INS (<code>siruta.csv</code>) și informațiile despre ediție (<code>meta.json</code>), pentru funcționarea offline a modulului SIRUTA (secțiunea 7.12).</td></tr>
   <tr><td><code>grile\</code> lângă <code>cadastru.exe</code></td><td>Opțional: griduri TransDatRO mai noi (secțiunea 8.4).</td></tr>
 </table>
@@ -784,6 +818,10 @@ cadastru-cli batch D:\europa D:\romania --to gpkg --doar-romania -r -o</code></p
   <dd>Rasterele GeoTIFF, PNG și JPEG se încarcă integral în memorie. Decupați rasterul sau convertiți-l la o rezoluție mai mică (<code>cadastru-cli convert … --res 1</code>). Ortofotoplanurile ECW / JPEG 2000 se citesc pe ferestre și nu au această limită.</dd>
   <dt>Un fișier ECW sau MrSID nu se deschide</dt>
   <dd>Mesajul spune cauza: GDAL nu a fost găsit (instalați QGIS sau alegeți dosarul în <span class="ui">Instrumente → Formate ECW / MrSID (GDAL)…</span>) sau GDAL-ul găsit nu are driverul formatului (pentru MrSID, pachetul OSGeo4W <code>gdal-mrsid</code>). Fereastra arată ce drivere sunt disponibile.</dd>
+  <dt>Refacerea indexului spațial: „nu pot înlocui originalul (este deschis?)”</dt>
+  <dd><code>.gdb</code>-ul sau arhiva sunt deschise în alt program. Închideți-le și reporniți; originalul nu a fost modificat.</dd>
+  <dt>Refacerea indexului spațial: „ArcGIS Pro indisponibil” sau „Descărcarea GDAL a eșuat”</dt>
+  <dd>Licența ArcGIS Pro nu este autentificată sau mediul Python e stricat – modulul trece automat la următorul motor. Descărcarea GDAL are nevoie de acces la github.com și conda.anaconda.org; altfel instalați QGIS sau GDAL local.</dd>
   <dt>Un File Geodatabase nu se deschide</dt>
   <dd>Probabil este comprimat. În ArcGIS: <i>Uncompress File Geodatabase</i>, apoi deschideți-l din nou.</dd>
   <dt>Manualul nu se deschide cu <kbd>F1</kbd></dt>
@@ -795,7 +833,7 @@ cadastru-cli batch D:\europa D:\romania --to gpkg --doar-romania -r -o</code></p
 <div class="cols">
   <figure><img src="img/despre.png" alt=""><figcaption><b>Figura 16.1.</b> <span class="ui">Ajutor → Despre Cadastru</span>.</figcaption></figure>
   <div>
-    <p><b>Cadastru 1.13.1</b><br>Autor: <b>Ginu Popescu</b><br>E-mail: <a href="mailto:scriemiaici@proton.me">scriemiaici@proton.me</a></p>
+    <p><b>Cadastru 1.13.2</b><br>Autor: <b>Ginu Popescu</b><br>E-mail: <a href="mailto:scriemiaici@proton.me">scriemiaici@proton.me</a></p>
     <p>Aplicația este scrisă în Rust și distribuită cu codul sursă, sub licența MIT.</p>
     <p class="small">TransDatRO: algoritm și griduri © ANCPI (Agenția Națională de Cadastru și Publicitate Imobiliară).<br>
     Hărțile de fundal aparțin furnizorilor lor (OpenStreetMap, Esri, Google, Microsoft, CARTO, BKG, EOX) și se folosesc conform condițiilor fiecăruia.<br>

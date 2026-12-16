@@ -13,6 +13,7 @@ mod map;
 mod print;
 mod search;
 mod select;
+mod reindex;
 mod siruta;
 mod split;
 mod tdr;
@@ -1255,6 +1256,15 @@ impl App {
                     ui.close();
                     self.dlg.ecw.open = true;
                 }
+                ui.separator();
+                if ui
+                    .button(tr!("Refacere index spațial (.gdb)…"))
+                    .on_hover_text(tr!("Reconstruiește indexul spațial pentru File Geodatabase (.gdb), direct sau din arhive .zip, cu ArcGIS Pro, ArcGIS Desktop, QGIS sau GDAL, într-o fereastră separată"))
+                    .clicked()
+                {
+                    ui.close();
+                    self.dlg.reindex.open(ui.ctx());
+                }
             });
             ui.menu_button(tr!("Nomenclatoare"), |ui| {
                 ui.set_min_width(190.0);
@@ -1421,7 +1431,7 @@ impl App {
                 if self.dlg.converter.open && self.tool != Tool::Measure { Icon::Convert } else { Icon::Measure },
                 lbl(tr!("Instrumente")),
                 self.tool == Tool::Measure,
-                tr!("Instrumente: măsurare, convertor de coordonate"),
+                tr!("Instrumente: măsurare, convertor de coordonate, refacere index spațial"),
                 |ui| {
                     if menu_item(ui, Some(Icon::Measure), tr!("Măsurare distanță / arie"), "M", self.tool == Tool::Measure, true)
                         .on_hover_text(tr!("Click pentru puncte, dublu-click pentru final, Esc pentru ștergere (M)"))
@@ -1432,6 +1442,13 @@ impl App {
                     }
                     if menu_item(ui, Some(Icon::Convert), tr!("Convertor de coordonate…"), "", self.dlg.converter.open, true).clicked() {
                         self.open_converter();
+                        ui.close();
+                    }
+                    if menu_item(ui, Some(Icon::Reindex), tr!("Refacere index spațial (.gdb)…"), "", self.dlg.reindex.is_open(), true)
+                        .on_hover_text(tr!("Reconstruiește indexul spațial pentru File Geodatabase (.gdb), direct sau din arhive .zip, cu ArcGIS Pro, ArcGIS Desktop, QGIS sau GDAL, într-o fereastră separată"))
+                        .clicked()
+                    {
+                        self.dlg.reindex.open(ui.ctx());
                         ui.close();
                     }
                 },
@@ -2416,6 +2433,25 @@ pub fn setup_fonts(ctx: &egui::Context) {
     if let Some(mono) = fonts.families.get_mut(&egui::FontFamily::Monospace) {
         for n in &added {
             mono.push(n.clone());
+        }
+    }
+    // ultimă rezervă pentru simbolurile și emoji-urile din butoane (📁 🗑 ▶ ✔ ✖ …),
+    // ca în aplicațiile originale ale modulelor, și pe sisteme fără fonturile Segoe
+    for (name, data, scale) in [
+        ("NotoEmoji-Regular", epaint_default_fonts::NOTO_EMOJI_REGULAR, 0.81),
+        ("emoji-icon-font", epaint_default_fonts::EMOJI_ICON, 0.90),
+    ] {
+        fonts.font_data.insert(
+            name.to_owned(),
+            std::sync::Arc::new(egui::FontData::from_static(data).tweak(egui::FontTweak {
+                scale,
+                ..Default::default()
+            })),
+        );
+        for fam in [egui::FontFamily::Proportional, egui::FontFamily::Monospace] {
+            if let Some(v) = fonts.families.get_mut(&fam) {
+                v.push(name.to_owned());
+            }
         }
     }
     // familiile SIRUTA există mereu (altfel egui s-ar opri la un font necunoscut)

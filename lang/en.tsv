@@ -1110,3 +1110,59 @@ Sat aparținător de oraș	Village belonging to the town
 Sat reședință de comună	Commune-seat village
 Sat aparținător de comună	Village belonging to the commune
 Localitate	Locality
+# Instrumente > Refacere index spațial (1.13.2)
+Motoare GIS detectate:	GIS engines detected:
+  niciunul - la Start se va descarca GDAL de pe internet	  none - GDAL will be downloaded from the internet at Start
+Niciun .gdb gasit in: {}	No .gdb found in: {}
+Adaugat: {} ({} .gdb)	Added: {} ({} .gdb)
+Nimic selectat.	Nothing selected.
+Automat (Pro > Desktop > QGIS > GDAL > descarcare)	Automatic (Pro > Desktop > QGIS > GDAL > download)
+GDAL descarcat de pe internet	GDAL downloaded from the internet
+File Geodatabase (.gdb) / arhive .zip	File Geodatabase (.gdb) / .zip archives
+Despre Refacere Index Spațial (autor, licență)	About Spatial Index Rebuild (author, licence)
+📁 Adauga folder sau .gdb...	📁 Add folder or .gdb...
+Alege un folder sau un .gdb	Choose a folder or a .gdb
+🗜 Adauga arhive .zip...	🗜 Add .zip archives...
+Alege arhive .zip care contin .gdb	Choose .zip archives that contain .gdb
+Arhive zip	Zip archives
+🗑 Goleste lista	🗑 Clear list
+Motor:	Engine:
+Redetecteaza motoarele GIS	Detect GIS engines again
+Redetectare: {}	Re-detection: {}
+niciun motor local	no local engine
+▶  START	▶  START
+{} obiecte selectate din {}	{} items selected of {}
+Copiaza jurnalul	Copy log
+Jurnal	Log
+Obiecte selectate	Selected items
+niciunul	none
+Adauga un folder, un .gdb sau arhive .zip (sau trage-le aici)	Add a folder, a .gdb or .zip archives (or drag them here)
+Tip	Type
+Nume	Name
+Folder	Folder
+.gdb continut	.gdb contained
+Dimensiune	Size
+Stare	Status
+Motor folosit	Engine used
+in asteptare	waiting
+in lucru...	working...
+SUCCES	SUCCESS
+ESUAT	FAILED
+Scoate din lista	Remove from list
+Finalizat cu succes	Finished successfully
+Finalizat cu erori	Finished with errors
+✔ Toate obiectele au fost reindexate.	✔ All items were reindexed.
+✖ Unele obiecte au esuat (originalele lor nu au fost modificate).	✖ Some items failed (their originals were not modified).
+Raport salvat in: {}	Report saved in: {}
+OK	OK
+Deschide raportul	Open report
+Reconstruiește indexul spațial pentru ESRI File Geodatabase (.gdb), direct sau din arhive .zip, folosind ArcGIS Pro, ArcGIS Desktop, QGIS sau GDAL, și suprascrie originalele în același format.	Rebuilds the spatial index of ESRI File Geodatabases (.gdb), directly or from .zip archives, using ArcGIS Pro, ArcGIS Desktop, QGIS or GDAL, and overwrites the originals in the same format.
+Motoare	Engines
+Scanează cu telefonul pentru o donație (PayPal)	Scan with your phone to donate (PayPal)
+Donație · PayPal	Donate · PayPal
+Refacere Index Spatial	Spatial Index Rebuild
+Tema: albastru inchis (click pentru light)	Theme: dark blue (click for light)
+Tema: light (click pentru albastru inchis)	Theme: light (click for dark blue)
+Refacere index spațial (.gdb)…	Rebuild spatial index (.gdb)…
+Reconstruiește indexul spațial pentru File Geodatabase (.gdb), direct sau din arhive .zip, cu ArcGIS Pro, ArcGIS Desktop, QGIS sau GDAL, într-o fereastră separată	Rebuilds the spatial index of File Geodatabases (.gdb), directly or from .zip archives, with ArcGIS Pro, ArcGIS Desktop, QGIS or GDAL, in a separate window
+Instrumente: măsurare, convertor de coordonate, refacere index spațial	Tools: measurement, coordinate converter, spatial index rebuild

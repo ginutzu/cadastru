@@ -2,7 +2,7 @@
 <html lang="ro">
 <head>
 <meta charset="utf-8">
-<title>Cadastru 1.13.1 – Documentație tehnică</title>
+<title>Cadastru 1.13.2 – Documentație tehnică</title>
 <link rel="stylesheet" href="stil.css">
 <style>
   .arch { width: 100%; margin: 2mm 0 1mm; }
@@ -18,7 +18,7 @@
   <img class="icon" src="img/icon.png" alt="">
   <div class="kicker">Aplicație GIS pentru Windows</div>
   <div class="title">Cadastru</div>
-  <div class="sub">Documentație tehnică · versiunea 1.13.1</div>
+  <div class="sub">Documentație tehnică · versiunea 1.13.2</div>
   <div class="shot"><img src="img/plansa_lat.png" alt=""></div>
   <div class="meta"><span>Autor: <b>Ginu Popescu</b> · scriemiaici@proton.me</span><span>Noiembrie 2026</span></div>
 </section>
@@ -40,7 +40,7 @@
 <h3 id="t1-2"><span class="n">1.2</span>Date de identificare</h3>
 <table>
   <tr><th style="width:30%">Element</th><th>Valoare</th></tr>
-  <tr><td>Nume, versiune</td><td>Cadastru 1.13.1</td></tr>
+  <tr><td>Nume, versiune</td><td>Cadastru 1.13.2</td></tr>
   <tr><td>Autor</td><td>Ginu Popescu, scriemiaici@proton.me</td></tr>
   <tr><td>Licență</td><td>MIT</td></tr>
   <tr><td>Limbaj</td><td>Rust, ediția 2024 (compilator 1.97)</td></tr>
@@ -101,7 +101,7 @@
   <tr><td><code>src/formats/*.rs</code></td><td>7 601</td><td>Câte un modul pe format (capitolul 6).</td></tr>
   <tr><td><code>src/formats/gdalrt.rs</code></td><td>686</td><td>ECW, MrSID și JPEG 2000 prin GDAL încărcat dinamic (<code>libloading</code>): căutarea bibliotecii, imaginea de ansamblu, citirea pe ferestre (secțiunea 6.8).</td></tr>
   <tr><td><code>src/main.rs</code></td><td>72</td><td>Punctul de intrare al interfeței: fereastra (deschisă maximizată), pictograma, argumentele.</td></tr>
-  <tr><td><code>src/gui/mod.rs</code></td><td>2 488</td><td>Starea aplicației (<code>App</code>), meniuri (inclusiv Editare, Selectare, Nomenclatoare), bara de instrumente grupată (cu comutatorul de limbă), panoul de straturi (ascundere, bandă îngustă), sarcini în fundal, scurtături.</td></tr>
+  <tr><td><code>src/gui/mod.rs</code></td><td>2 524</td><td>Starea aplicației (<code>App</code>), meniuri (inclusiv Editare, Selectare, Nomenclatoare), bara de instrumente grupată (cu comutatorul de limbă), panoul de straturi (ascundere, bandă îngustă), sarcini în fundal, scurtături.</td></tr>
   <tr><td><code>src/gui/map.rs</code></td><td>1 359</td><td>Desenarea hărții, interacțiunea, identificare, măsurare, scara grafică, controlul de navigație.</td></tr>
   <tr><td><code>src/gui/layers.rs</code></td><td>585</td><td>Straturile hărții, stiluri (inclusiv halo-ul etichetelor), geometria de afișare și triangularea, citirea pe ferestre a rasterelor ECW / MrSID.</td></tr>
   <tr><td><code>src/gui/basemap.rs</code></td><td>1 484</td><td>Hărțile de fundal: furnizori, descărcare, cache, plase reproiectate.</td></tr>
@@ -120,6 +120,7 @@
   <tr><td><code>src/gui/split.rs</code></td><td>285</td><td>Fereastra „Export pe tipuri de geometrie”.</td></tr>
   <tr><td><code>src/gui/ecw.rs</code></td><td>136</td><td>Fereastra „Formate ECW / MrSID (GDAL)”: starea GDAL, driverele, dosarul ales (secțiunea 6.8).</td></tr>
   <tr><td><code>src/gui/manual.rs</code></td><td>94</td><td>Manualul de utilizare inclus și deschiderea lui (<kbd>F1</kbd>); deschiderea adreselor web în browserul implicit.</td></tr>
+  <tr><td><code>src/gui/reindex/</code></td><td>2 382</td><td>Modulul <span class="ui">Instrumente → Refacere index spațial (.gdb)</span>, preluat din proiectul RefacereIndexSpatial, într-o fereastră separată (secțiunea 8.14): <code>mod.rs</code> fereastra, <code>scan.rs</code> găsirea surselor, <code>engine.rs</code> detectarea și rularea motoarelor GIS, <code>worker.rs</code> copia de lucru, reindexarea, suprascrierea și raportul, <code>util.rs</code>, <code>theme.rs</code>, <code>about.rs</code>, <code>app.rs</code> interfața.</td></tr>
   <tr><td><code>src/gui/siruta/</code></td><td>2 132</td><td>Modulul SIRUTA din <span class="ui">Nomenclatoare</span>, preluat din proiectul SIRUTA, într-o fereastră separată (secțiunea 8.13): <code>mod.rs</code> fereastra (viewport), <code>data.rs</code> citirea CSV-ului INS, clasificarea și căutarea, <code>update.rs</code> actualizarea de pe data.gov.ro și cache-ul local, <code>ui.rs</code> tema și pictogramele, <code>app.rs</code> interfața.</td></tr>
   <tr><td><code>src/bin/cli.rs</code></td><td>696</td><td>Linia de comandă.</td></tr>
 </table>
@@ -399,6 +400,14 @@ operand   := câmp | "câmp" | [câmp] | `câmp` | 'text' | număr | NULL | TRUE
 <p><b>Actualizarea</b> (<code>update.rs</code>) rulează pe un fir separat și trimite mesaje prin <code>mpsc</code> (<code>Progress</code>, <code>Done</code>), cu <code>request_repaint_of</code> pentru fereastra SIRUTA. Interoghează <code>package_search</code> al CKAN (organizația INS, „siruta”), alege resursa CSV cu „siruta” în nume (fără „zone” sau „jud”) cu cea mai mare ediție (an, semestru din nume: <code>S1_2026</code> &gt; <code>AN_2025</code> &gt; <code>S1_2025</code>), apoi după data modificării, și o descarcă (max. 60 MB) doar dacă adresa sau data diferă de <code>meta.json</code> ori lipsește fișierul local; scrierea este atomică (fișier temporar + redenumire). Cache-ul este <code>%LOCALAPPDATA%\SIRUTA\</code>, același cu al aplicației SIRUTA, iar un <code>siruta.csv</code> lângă executabil servește la prima pornire fără internet.</p>
 <p>Testele <code>parse_and_classify</code>, <code>search_works</code>, <code>picks_latest_csv</code> și <code>editions</code> (preluate din proiectul SIRUTA) verifică citirea, clasificarea, căutarea fără diacritice, alegerea ultimei ediții și ordinea edițiilor.</p>
 
+
+<h3 id="t8-14"><span class="n">8.14</span>Modulul Refacere index spațial (Instrumente)</h3>
+<p><b>Origine.</b> Modulul este aplicația Refacere Index Spațial 1.0.0 (același autor, licență MIT), integrată în <code>src/gui/reindex/</code> cu toate funcțiile ei. <code>scan.rs</code>, <code>engine.rs</code>, <code>worker.rs</code> și <code>util.rs</code> sunt preluate neschimbate, cu excepția căilor de modul și a API-ului <code>zip</code> 8 folosit de Cadastru (<code>file_names()</code> întoarce direct <code>&amp;str</code>). Interfața din <code>main.rs</code> a devenit <code>RisApp</code> (<code>app.rs</code>), cu aceleași panouri (<code>Panel::top/bottom</code>, <code>CentralPanel</code>), listă, motor, START, jurnal, fereastra de rezultat și fereastra Despre. Lipsesc doar părțile legate de executabilul separat: argumentele din linia de comandă (<code>--cli</code>, căi la pornire) și revenirea wgpu → OpenGL (Cadastru folosește OpenGL).</p>
+<p><b>Fereastra separată.</b> <code>ReindexWin</code> (în <code>Dialogs</code>) ține starea într-un <code>Arc&lt;Mutex&lt;RisApp&gt;&gt;</code> și indicatorul <code>open</code>, ca la SIRUTA: <code>show_viewport_deferred</code> cu <code>ViewportId::from_hash_of("cadastru_refacere_index_spatial")</code>, titlul „Refacere Index Spatial”, 1100 × 720 (minim 760 × 480), logo-ul modulului ca pictogramă (256 × 256 RGBA în executabil) și <code>with_drag_and_drop(true)</code> – fișierele trase peste fereastră ajung în <code>raw.dropped_files</code> al viewport-ului ei, separat de fereastra hărții. Reindexarea rulează pe un fir separat (<code>worker::run</code>), cu mesaje prin <code>mpsc</code> (<code>Log</code>, <code>Item</code>, <code>Done</code>) și un fir care cere redesenarea ferestrei (<code>request_repaint_of</code>) la 250 ms cât timp lucrează. Lista, jurnalul și o rulare în curs se păstrează la închiderea ferestrei.</p>
+<p><b>Tema.</b> <code>ThemeKind::visuals()</code> întoarce aspectul albastru închis (paleta ancpi.ro) sau light; <code>RisApp::ui</code> îl aplică pe context și pe <code>Ui</code>-ul rădăcină doar pe durata cadrului ferestrei și readuce apoi stilul Cadastru (același mecanism ca la SIRUTA, secțiunea 8.13). Alegerea se salvează în <code>%LOCALAPPDATA%\RefacereIndexSpatial\setari.txt</code>, comun cu aplicația originală. Simbolurile din butoane (📁, 🗑, ▶, ✔, ✖) folosesc, după fonturile Segoe, fonturile monocrome NotoEmoji și emoji-icon-font din <code>epaint_default_fonts</code> (caracteristica <code>monochrome_emoji_fonts</code>), adăugate ca ultimă rezervă în <code>setup_fonts</code>.</p>
+<p><b>Motoare și siguranță.</b> Detectarea (registrul Windows prin <code>winreg</code>, <code>Program Files</code>, <code>C:\Python27\ArcGIS*</code>, QGIS / OSGeo4W, PATH, GDAL descărcat), scriptul arcpy (ieșire 3 = motor indisponibil, se trece la următorul), comenzile <code>ogrinfo -sql</code>, verificarea fișierelor <code>.spx</code>, copia de lucru și înlocuirea originalului (<code>.__lucru.gdb</code>, <code>.__vechi</code>, <code>.zip.__nou</code>) sunt cele din aplicația originală (manual, secțiunea 7.13). Procesele copil se pornesc fără fereastră de consolă (<code>CREATE_NO_WINDOW</code>).</p>
+<p>Testele <code>zip_roundtrip_and_scan</code> și <code>sizes_and_siblings</code> verifică arhivarea și dezarhivarea (structura, folderele goale, excluderea <code>.lock</code>), găsirea <code>.gdb</code>-urilor din foldere și arhive, formatarea dimensiunilor și numele fișierelor de lucru. Lanțul complet a fost verificat cu GDAL 3.8 pe un <code>.gdb</code> și pe o arhivă <code>.zip</code> fără index spațial: ambele reindexate, câte un <code>.spx</code> pe clasă, arhiva rescrisă.</p>
+
 <!-- ===================================================================== -->
 <h2 id="t9"><span class="n">9</span>Hărți de fundal</h2>
 <ul>
@@ -515,9 +524,9 @@ RUSTC_BOOTSTRAP=1 cargo build --release --target x86_64-pc-windows-gnu -Zbuild-s
   <tr><td>rusqlite (bundled)</td><td>GeoPackage (SQLite compilat în executabil).</td></tr>
   <tr><td>tiff, image</td><td>GeoTIFF, PNG, JPEG, BMP.</td></tr>
   <tr><td>earcutr</td><td>Triangularea poligoanelor pentru umplere.</td></tr>
-  <tr><td>roxmltree, zip, encoding_rs, csv, serde, serde_json</td><td>XML (KML, GPX, CGXML), arhive, codificări, CSV, JSON.</td></tr>
+  <tr><td>roxmltree, zip, encoding_rs, csv, serde, serde_json</td><td>XML (KML, GPX, CGXML), arhive (KMZ, CGXML, refacerea indexului spațial din .zip), codificări, CSV, JSON.</td></tr>
   <tr><td>ureq (rustls, platform-verifier)</td><td>Descărcarea tile-urilor, căutarea și actualizarea listei SIRUTA.</td></tr>
-  <tr><td>chrono</td><td>Data ultimei actualizări SIRUTA, în ora locală.</td></tr>
+  <tr><td>chrono</td><td>Data ultimei actualizări SIRUTA, în ora locală; datele din raportul refacerii indexului spațial.</td></tr>
   <tr><td>tiny-skia, ab_glyph, epaint_default_fonts</td><td>Planșa de tipărire.</td></tr>
   <tr><td>rfd</td><td>Dialogurile de fișiere Windows.</td></tr>
   <tr><td>clap, anyhow</td><td>Linia de comandă, erori.</td></tr>
@@ -530,7 +539,7 @@ RUSTC_BOOTSTRAP=1 cargo build --release --target x86_64-pc-windows-gnu -Zbuild-s
 <!-- ===================================================================== -->
 <h2 id="t14"><span class="n">14</span>Testare și validare</h2>
 <h3 id="t14-1"><span class="n">14.1</span>Teste automate</h3>
-<p><code>cargo test</code> rulează 68 de teste (3 dintre ele, lente sau dependente de date externe, sunt marcate <code>#[ignore]</code>), printre care:</p>
+<p><code>cargo test</code> rulează 70 de teste (3 dintre ele, lente sau dependente de date externe, sunt marcate <code>#[ignore]</code>), printre care:</p>
 <table>
   <tr><th style="width:40%">Test</th><th>Verifică</th></tr>
   <tr><td><code>official_stereo70</code>, <code>official_stereo30</code></td><td>Punctele de test oficiale ANCPI, în ambele sensuri, în toleranța 3 mm / 0,00003″.</td></tr>
@@ -553,6 +562,7 @@ RUSTC_BOOTSTRAP=1 cargo build --release --target x86_64-pc-windows-gnu -Zbuild-s
   <tr><td><code>rtcm_points_dropped</code></td><td>Eliminarea punctelor RTCM din DXF: după etichetă, atribut de bloc (cu desenul blocului) și XDATA; păstrarea cu <code>dxf_keep_rtcm</code>.</td></tr>
   <tr><td><code>distinct_sorted</code></td><td>Lista valorilor distincte din fereastra de selectare.</td></tr>
   <tr><td><code>coords</code>, <code>encode</code>, <code>nominatim_json</code></td><td>Recunoașterea coordonatelor, codificarea URL și citirea răspunsului Nominatim.</td></tr>
+  <tr><td><code>zip_roundtrip_and_scan</code>, <code>sizes_and_siblings</code></td><td>Modulul Refacere index spațial: arhivare / dezarhivare, găsirea surselor, dimensiuni (secțiunea 8.14).</td></tr>
   <tr><td><code>parse_and_classify</code>, <code>search_works</code>, <code>picks_latest_csv</code>, <code>editions</code></td><td>Modulul SIRUTA: citirea și clasificarea CSV-ului INS, căutarea fără diacritice, alegerea ultimei ediții de pe data.gov.ro (secțiunea 8.13).</td></tr>
   <tr><td><code>google_json</code>, <code>maps_links</code>, <code>plus_codes</code>, <code>decode_url</code></td><td>Răspunsurile Places API (New) și Geocoding API (inclusiv erorile), linkurile Google Maps (pin, centru, parametri, pagina de consimțământ), codurile Plus (exemplul din specificație, refacerea codurilor scurte), decodarea procentuală.</td></tr>
 </table>
@@ -606,6 +616,7 @@ RUSTC_BOOTSTRAP=1 cargo build --release --target x86_64-pc-windows-gnu -Zbuild-s
   <tr><td>1.12.0</td><td><b>Halo-ul etichetelor pe fiecare strat</b>: contur, dreptunghi sau fără, culoare automată sau aleasă, transparență 0–100 % și grosime, identic pe hartă și pe planșă; <b>ECW, MrSID și JPEG 2000 (doar citire)</b> prin GDAL-ul unei instalări QGIS / OSGeo4W, încărcat dinamic, cu imagine de ansamblu în memorie și citire pe ferestre a zonei vizibile; titlul rezultatelor căutării arată proveniența reală (link Google Maps, cod Plus, OpenStreetMap, Google), nu sursa aleasă.</td></tr>
   <tr><td>1.13.0</td><td>Bara de instrumente cu <b>liste derulante</b> în locul grupurilor de butoane (ribbon); meniul <b>Selectare</b> (pe hartă, după atribute, Clear, Zoom la selecție, Make Layer…); meniul <b>Editare</b>, cu <b>parcelarea / detașarea</b> poligoanelor: detașarea unei suprafețe, loturi egale sau suprafețe date, cu linii paralele cu o latură, perpendiculare pe ea, după o orientare sau în evantai printr-un vârf, cu previzualizare, strat nou cu loturile și inventar de coordonate; <b>Make Layer with selected objects</b> în meniul contextual al stratului (strat temporar doar cu entitățile selectate); <b>Clear</b>, care golește selecția de pe toată harta.</td></tr>
   <tr><td>1.13.1</td><td>Meniul <b>Nomenclatoare</b> (după Instrumente), cu <b>SIRUTA</b>: modulul SIRUTA integrat cu toate facilitățile și deschis într-o fereastră separată – căutare după denumire (fără diacritice) sau cod, filtru pe județ, localități, copiere, detalii, actualizare automată de pe data.gov.ro, funcționare offline, fereastra Despre; tema neon numai în fereastra SIRUTA; textele modulului în română și engleză.</td></tr>
+  <tr><td>1.13.2</td><td><span class="ui">Instrumente → Refacere index spațial (.gdb)…</span> (meniu și lista Instrumente a barei): modulul Refacere Index Spațial integrat într-o fereastră separată – reconstruirea indexului spațial pentru .gdb și arhive .zip cu ArcGIS Pro, ArcGIS Desktop, QGIS, GDAL sau GDAL descărcat, suprascrierea originalelor în același format, jurnal, raport, temele albastru închis / light, fereastra Despre. Fonturi de rezervă pentru simbolurile din butoane.</td></tr>
 </table>
 
 <!-- ===================================================================== -->

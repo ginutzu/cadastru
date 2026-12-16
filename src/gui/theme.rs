@@ -262,6 +262,8 @@ pub enum Icon {
     ClearSel,
     /// parcelare: poligon tăiat în loturi
     Parcel,
+    /// refacere index spațial: grilă de index (quadtree) cu săgeată de reconstruire
+    Reindex,
 }
 
 fn arrow_head(p: &Painter, tip: Pos2, dir: egui::Vec2, size: f32, c: Color32) {
@@ -435,6 +437,29 @@ pub fn paint_icon(p: &Painter, r: Rect, icon: Icon, c: Color32) {
             let cut = Stroke::new(1.3, Color32::from_rgb(255, 170, 0));
             p.line_segment([pt(-2.8, -6.0), pt(-2.0, 6.6)], cut);
             p.line_segment([pt(2.0, -6.5), pt(2.8, 6.3)], cut);
+        }
+        Icon::Reindex => {
+            // grilă de index spațial (un cadran subîmpărțit) și o săgeată circulară
+            let rr = Rect::from_min_max(pt(-7.5, -7.5), pt(4.5, 4.5));
+            p.rect_stroke(rr, CornerRadius::same(1), s, egui::StrokeKind::Middle);
+            p.line_segment([pt(-1.5, -7.5), pt(-1.5, 4.5)], Stroke::new(1.0, c));
+            p.line_segment([pt(-7.5, -1.5), pt(4.5, -1.5)], Stroke::new(1.0, c));
+            p.line_segment([pt(-4.5, -7.5), pt(-4.5, -1.5)], Stroke::new(0.8, c));
+            p.line_segment([pt(-7.5, -4.5), pt(-1.5, -4.5)], Stroke::new(0.8, c));
+            let acc = Color32::from_rgb(255, 170, 0);
+            let r = 3.6 * u;
+            let cc = pt(3.8, 3.8);
+            let (a0, a1) = (0.6_f32, 0.6 + std::f32::consts::TAU * 0.78);
+            let pts: Vec<Pos2> = (0..=14)
+                .map(|i| {
+                    let a = a0 + (a1 - a0) * i as f32 / 14.0;
+                    cc + vec2(a.cos(), -a.sin()) * r
+                })
+                .collect();
+            p.add(Shape::line(pts, Stroke::new(1.6, acc)));
+            let tip = cc + vec2(a1.cos(), -a1.sin()) * r;
+            let dir = vec2(-a1.sin(), -a1.cos());
+            arrow_head(p, tip + dir * 1.2 * u, dir, 3.2 * u, acc);
         }
         Icon::SelectAttr => {
             // tabel cu un rând selectat

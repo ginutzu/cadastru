@@ -1,4 +1,4 @@
-# Cadastru 1.13.1
+# Cadastru 1.13.2
 
 Autor: **Ginu Popescu** (scriemiaici@proton.me)
 
@@ -90,6 +90,12 @@ Aplicația s-a numit anterior *Cartograf*; setările versiunii anterioare sunt p
 - **Conversie în lot**: un dosar întreg (opțional cu subdosarele) într-un alt format și/sau alt sistem de coordonate
 - **Spațiu de lucru (.cgw)**: salvează straturile, stilurile, ordinea, sistemul hărții, vederea curentă și harta de fundal
 - meniu contextual pe hartă: copiere coordonate (inclusiv lat/lon WGS84), centrare, identificare
+- **Instrumente → Refacere index spațial (.gdb)…** (și în lista *Instrumente* a barei de instrumente): modulul Refacere Index Spațial (din proiectul RefacereIndexSpatial, același autor, licență MIT), deschis **într-o fereastră separată**, cu aceleași funcții ca aplicația originală:
+  - reconstruiește indexul spațial (`.spx`) al claselor de obiecte din **File Geodatabase (.gdb)**, direct sau din **arhive .zip** cu unul sau mai multe `.gdb`, și **suprascrie originalele în același format**
+  - surse adăugate cu butoane (folder căutat recursiv, `.gdb`, arhive `.zip`) sau trase peste fereastră; listă cu tip, nume, folder, `.gdb` conținute, dimensiune, stare și motorul folosit
+  - motoare: **ArcGIS Pro**, **ArcGIS Desktop** (arcpy), **QGIS / OSGeo4W**, **GDAL** din PATH (≥ 3.6) sau **GDAL descărcat** automat (micromamba + conda-forge); în modul *Automat* se trece singur la următorul motor dacă unul nu poate rula
+  - originalul se înlocuiește doar dacă toate clasele au reușit (copie de lucru, verificarea fișierelor `.spx`, restaurare la eșec); jurnal colorat, raport final salvat în `Rapoarte\` lângă `cadastru.exe` (sau în `%LOCALAPPDATA%\RefacereIndexSpatial\Rapoarte`)
+  - temele albastru închis / light (comutatorul soare / semilună) numai în fereastra modulului, fereastra *Despre* (autor, licența MIT în română și engleză); setările și dosarul de lucru în `%LOCALAPPDATA%\RefacereIndexSpatial\`, comune cu aplicația originală
 - **Nomenclatoare → SIRUTA**: modulul SIRUTA (din proiectul SIRUTA, același autor, licență MIT), deschis **într-o fereastră separată** a sistemului, cu toate facilitățile lui:
   - căutare pe măsură ce tastați, după denumire (fără să conteze diacriticele sau majusculele: `bistrita`, `Bistrița`, `BISTRIŢA`) sau după **cod SIRUTA**; tabel cu cod, denumire, județ și clasificare (municipiu reședință de județ, municipiu, oraș, comună, sector, Municipiul București)
   - filtru pe **județ** și opțiunea **Include și localitățile** (sate și localități componente, cu UAT-ul de apartenență)
@@ -296,7 +302,7 @@ src/
   rasterops.rs     reproiecție raster (warp), reeșantionare, randare, hillshade
   formats/         shp, gpkg, geojson, kml, gpx, dxf, csv, cgxml, gdb (File Geodatabase), raster (GeoTIFF/ASC/PNG/JPG), gdalrt (ECW / MrSID / JPEG 2000 prin GDAL încărcat dinamic)
   main.rs          punctul de intrare al interfeței grafice
-  gui/             fereastra principală, harta, hărțile de fundal (basemap.rs), tipărirea și PDF-ul (print.rs), selecția (select.rs), căutarea (search.rs), selectarea după atribute (attrsel.rs), filtrul de încărcare (loadfilter.rs), exportul pe tipuri (split.rs), deschiderea în masă (bulk.rs), manualul inclus (manual.rs), controlul de navigație, temele, dialogurile, spațiul de lucru; siruta/ – modulul SIRUTA (fereastra separată din *Nomenclatoare*: data.rs citirea și căutarea, update.rs actualizarea de pe data.gov.ro, ui.rs tema și pictogramele, app.rs interfața)
+  gui/             fereastra principală, harta, hărțile de fundal (basemap.rs), tipărirea și PDF-ul (print.rs), selecția (select.rs), căutarea (search.rs), selectarea după atribute (attrsel.rs), filtrul de încărcare (loadfilter.rs), exportul pe tipuri (split.rs), deschiderea în masă (bulk.rs), manualul inclus (manual.rs), controlul de navigație, temele, dialogurile, spațiul de lucru; siruta/ – modulul SIRUTA (fereastra separată din *Nomenclatoare*: data.rs citirea și căutarea, update.rs actualizarea de pe data.gov.ro, ui.rs tema și pictogramele, app.rs interfața); reindex/ – modulul Refacere index spațial (fereastra separată din *Instrumente*: scan.rs sursele, engine.rs motoarele GIS, worker.rs reindexarea și suprascrierea, app.rs interfața)
   bin/cli.rs       linia de comandă
 i18n-macros/       macroul tr! (crate proc-macro): alege textul român sau englez, verificat la compilare
 lang/en.tsv        pachetul pentru limba engleză: text românesc <TAB> text englez
@@ -304,7 +310,7 @@ assets/            pictograma, resursa Windows și gridurile TransDatRO
 docs/              manualul de utilizare (PDF), inclus în executabil
 ```
 
-Biblioteci folosite: egui/eframe (interfață), proj4rs + crs-definitions (proiecții EPSG), proj4wkt (WKT), tiff, image, rusqlite (SQLite inclus), earcutr (triangulare), roxmltree, zip, encoding_rs, rfd (dialoguri de fișiere Windows), clap, ureq + rustls (descărcarea tile-urilor), winreg (proxy-ul Windows), tiny-skia + ab_glyph (desenarea planșei de tipărire), windows-sys (tipărirea prin Windows), libloading (GDAL-ul opțional pentru ECW / MrSID, încărcat la rulare), geo (operații booleene pe poligoane, pentru parcelare), chrono (datele afișate de modulul SIRUTA).
+Biblioteci folosite: egui/eframe (interfață), proj4rs + crs-definitions (proiecții EPSG), proj4wkt (WKT), tiff, image, rusqlite (SQLite inclus), earcutr (triangulare), roxmltree, zip, encoding_rs, rfd (dialoguri de fișiere Windows), clap, ureq + rustls (descărcarea tile-urilor), winreg (proxy-ul Windows), tiny-skia + ab_glyph (desenarea planșei de tipărire), windows-sys (tipărirea prin Windows), libloading (GDAL-ul opțional pentru ECW / MrSID, încărcat la rulare), geo (operații booleene pe poligoane, pentru parcelare), chrono (datele afișate de modulul SIRUTA și din rapoartele de reindexare).
 
 ---
 
@@ -334,8 +340,8 @@ Sursele documentației sunt în `docs/src` (HTML + CSS, capturile în `docs/src/
 
 ```bash
 cd docs/src
-python3 build.py manual.html ../Manual_Cadastru.pdf "Cadastru 1.13.1 · Manual de utilizare"
-python3 build.py documentatie.html ../Documentatie_tehnica_Cadastru.pdf "Cadastru 1.13.1 · Documentație tehnică"
+python3 build.py manual.html ../Manual_Cadastru.pdf "Cadastru 1.13.2 · Manual de utilizare"
+python3 build.py documentatie.html ../Documentatie_tehnica_Cadastru.pdf "Cadastru 1.13.2 · Documentație tehnică"
 ```
 
 `docs/Manual_Cadastru.pdf` este inclus în `cadastru.exe` (tasta F1), deci după reconstruirea lui trebuie recompilată aplicația.
